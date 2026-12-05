@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martabak Arjuna Jaya Website</title>
+<link rel="icon" href="arjuna.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary-navy: #37468E;
+    --primary-yellow: #FFD633;
+    --bg-light: #F5F6FA;
+    --white: #ffffff;
+    --text-dark: #2C3E50;
+    --text-muted: #7F8C8D;
+    --border-color: #E2E8F0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+img { max-width: 100%; display: block; }
+
+/* NAVBAR */
+.top {
+    background: var(--white);
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 15px; cursor: pointer; }
+
+/* === LOGO BULAT (TRIK AGAR TIDAK PIXEL) === */
+.logo-wrapper {
+    position: relative;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--primary-navy);
+    background-color: var(--white);
+    box-shadow: inset 0 0 0 4px var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* KUNCI AGAR TIDAK PECAH SAAT DIPERKECIL */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    transform: scale(1);
+    transition: transform 0.3s ease;
+}
+
+.brand:hover .logo-wrapper img {
+    transform: scale(1.1);
+}
+/* ===================================== */
+
+.brand-text b { font-size: 22px; color: var(--primary-navy); font-weight: 800; line-height: 1.2; display: block;}
+.brand-text small { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+.nav-links { display: flex; gap: 30px; font-weight: 600; font-size: 15px; align-items: center; }
+.nav-links a { color: var(--text-dark); padding-bottom: 5px; border-bottom: 2px solid transparent; }
+.nav-links a:hover, .nav-links a.active { color: var(--primary-navy); border-bottom: 2px solid var(--primary-navy); }
+.btn-nav { background: var(--primary-yellow); color: #000 !important; padding: 10px 25px; border-radius: 8px; font-weight: 700; }
+.btn-nav:hover { background: #e6c122; transform: translateY(-2px); }
+
+/* HERO BANNER */
+.hero-banner {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    min-height: 600px;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--text-dark);
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+.hero-banner h1 { font-size: clamp(30px, 5vw, 55px); font-weight: 800; margin-bottom: 20px; line-height: 1.2; color: var(--text-dark); }
+.hero-banner h1 span.highlight { color: var(--primary-navy); }
+.hero-banner .hero-subtitle { font-size: 20px; font-weight: 600; margin-bottom: 15px; max-width: 800px; color: var(--text-dark); }
+.hero-banner .hero-desc { font-size: 16px; font-weight: 400; margin-bottom: 25px; max-width: 850px; line-height: 1.6; color: var(--text-muted); }
+.hero-banner .hero-desc strong { color: var(--primary-navy); font-weight: 700; }
+.hero-banner .hero-cta { font-size: 18px; font-weight: 600; color: var(--primary-navy); margin-bottom: 25px; letter-spacing: 1px; }
+.hero-banner .hero-stats { font-size: 15px; font-weight: 600; margin-bottom: 30px; color: var(--text-dark); background: var(--bg-light); padding: 8px 20px; border-radius: 30px; border: 1px solid var(--border-color); }
+.hero-banner .btn-primary { background: var(--primary-yellow); color: #000; padding: 16px 45px; border-radius: 30px; font-size: 18px; font-weight: 800; border: none; cursor: pointer; transition: 0.3s; box-shadow: 0 5px 15px rgba(255, 214, 51, 0.4); }
+.hero-banner .btn-primary:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(255, 214, 51, 0.6); }
+
+/* SECTION TITLE */
+.section-title { text-align: center; margin: 80px 0 50px; }
+.section-title h2 { font-size: clamp(32px, 4vw, 45px); color: var(--primary-navy); font-weight: 800; }
+.section-title p { font-weight: 400; color: var(--text-muted); margin-top: 10px; font-size: 18px; }
+
+/* FEATURES */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 60px; }
+.feature-card { background: var(--white); border: 1px solid var(--border-color); border-radius: 15px; padding: 40px 30px; text-align: center; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+.feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); border-color: var(--primary-navy); }
+.feature-card h3 { font-size: 22px; margin-bottom: 15px; color: var(--primary-navy); }
+.feature-card p { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+
+/* HISTORY SECTION */
+.history-section { background: var(--white); border: 1px solid var(--border-color); border-radius: 20px; padding: 50px; margin: 0 0 60px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
+.history-text h2 { font-size: 32px; color: var(--primary-navy); margin-bottom: 20px; }
+.history-text p { font-size: 16px; line-height: 1.8; color: var(--text-muted); margin-bottom: 15px; text-align: justify; }
+
+/* PROMO BANNER */
+.promo { background: var(--primary-yellow); color: #000; border-radius: 20px; padding: 40px; text-align: center; margin: 0 0 60px; box-shadow: 0 10px 30px rgba(255, 214, 51, 0.3); }
+.promo h2 { font-size: 32px; margin-bottom: 20px; font-weight: 800; }
+.promo .btn-primary { background: var(--primary-navy); color: var(--white); padding: 15px 40px; border-radius: 30px; font-size: 18px; font-weight: 700; border: none; cursor: pointer; transition: 0.3s; box-shadow: 0 5px 15px rgba(55, 70, 142, 0.3); display: inline-block; }
+.promo .btn-primary:hover { transform: scale(1.05); background: #2a3775; box-shadow: 0 8px 25px rgba(55, 70, 142, 0.5); }
+
+/* CONTACT FORM SECTION */
+.contact-form-section { padding: 80px 0; background: var(--white); border-top: 1px solid var(--border-color); margin-bottom: 0; }
+.contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.contact-text h2 { font-size: 45px; color: var(--primary-navy); margin-bottom: 20px; font-weight: 800; }
+.contact-text p { font-size: 18px; line-height: 1.8; color: var(--text-muted); margin-bottom: 40px; }
+.contact-text strong { display: block; color: var(--text-dark); font-size: 18px; margin-bottom: 5px; margin-top: 25px; }
+.contact-text a { color: var(--text-dark); font-weight: 500; text-decoration: underline; }
+.contact-form .form-group { margin-bottom: 20px; }
+.contact-form label { display: block; font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 15px; border: 1px solid var(--border-color); border-radius: 8px; font-family: "Poppins", sans-serif; font-size: 15px; color: var(--text-dark); outline: none; transition: 0.3s; }
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--primary-navy); box-shadow: 0 0 0 3px rgba(55, 70, 142, 0.1); }
+.contact-form textarea { resize: vertical; min-height: 120px; }
+.btn-submit { background: var(--primary-navy); color: var(--white); padding: 15px 40px; border-radius: 30px; font-size: 16px; font-weight: 700; border: none; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+.btn-submit:hover { background: #2a3775; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(55, 70, 142, 0.3); }
+
+/* LOKASI (PETA) */
+.location-section { padding: 80px 0; background: var(--bg-light); }
+.location-section h2 { text-align: center; font-size: 40px; color: var(--primary-navy); margin-bottom: 40px; }
+.map-wrapper { background: var(--white); border: 1px solid var(--border-color); border-radius: 20px; padding: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+.map-frame { width: 100%; height: 450px; border-radius: 15px; overflow: hidden; }
+.map-frame iframe { width: 100%; height: 100%; border: 0; }
+.btn-maps { background: var(--primary-yellow); color: #000; padding: 18px; border-radius: 10px; font-size: 18px; font-weight: 700; display: block; text-align: center; margin-top: 20px; transition: 0.3s; }
+.btn-maps:hover { background: #e6c122; transform: translateY(-2px); }
+
+/* FOOTER */
+footer { background: var(--primary-navy); color: var(--white); padding: 60px 0 30px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-grid h4 { font-size: 20px; margin-bottom: 20px; font-weight: 600; }
+.footer-grid p { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.8); }
+.footer-grid a { display: block; font-size: 14px; color: rgba(255,255,255,0.8); margin-bottom: 12px; }
+.footer-grid a:hover { color: var(--primary-yellow); padding-left: 5px; }
+.footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 13px; color: rgba(255,255,255,0.6); }
+
+/* FLOATING WA */
+.wa-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); z-index: 1000; transition: 0.3s; }
+.wa-float:hover { transform: scale(1.1); }
+.wa-float svg { width: 32px; height: 32px; fill: currentColor; }
+
+/* === FITUR ZOOM MODAL LOGO === */
+.modal-overlay {
+    display: none; position: fixed; z-index: 9999;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.85); backdrop-filter: blur(5px);
+    align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s ease;
+}
+.modal-overlay.show { display: flex; opacity: 1; }
+.modal-content {
+    background: var(--white); padding: 20px; border-radius: 30px;
+    box-shadow: 0 0 40px rgba(255, 214, 51, 0.3); position: relative;
+    transform: scale(0.8); transition: transform 0.3s ease; text-align: center;
+}
+.modal-overlay.show .modal-content { transform: scale(1); }
+.modal-content img {
+    width: 350px; height: 350px; object-fit: cover; border-radius: 50%;
+    border: 6px solid var(--primary-navy); background: var(--white);
+}
+.close-modal {
+    position: absolute; top: -15px; right: -15px;
+    background: #FF5722; color: white; width: 40px; height: 40px;
+    border-radius: 50%; border: none; font-size: 24px; font-weight: bold;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.2s;
+}
+.close-modal:hover { transform: scale(1.1); background: #e64a19; }
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-banner { height: auto; padding: 100px 20px; }
+    .hero-banner h1 { font-size: 32px; }
+    .hero-banner .hero-subtitle { font-size: 16px; }
+    .hero-banner .hero-desc { font-size: 14px; }
+    .features, .footer-grid, .contact-container { grid-template-columns: 1fr; }
+    .history-section { padding: 30px; }
+    .contact-text h2 { font-size: 35px; }
+    .modal-content img { width: 250px; height: 250px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="top">
+  <div class="wrap nav">
+    <div class="brand" onclick="openModal()">
+      <div class="logo-wrapper">
+          <img src="ar.png" alt="Logo Arjuna Jaya">
+      </div>
+      <div class="brand-text">
+        <b>Arjuna Jaya</b>
+        <small>Martabak Terbaik di Trenggalek</small>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="#beranda" class="active">Beranda</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+      <a href="https://api.whatsapp.com/send?phone=6285330333375&text=Halo%20Arjuna%20Jaya,%20saya%20mau%20pesan." target="_blank" class="btn-nav">Pesan Sekarang</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO FULL WIDTH -->
+<div class="hero-banner" id="beranda">
+  <h1><span class="highlight">JANGAN CUMA JADI PEMBELI, SAATNYA JADI PEMILIK USAHA</span></h1>
+  <div class="hero-subtitle">Bangun Bisnis Kulinermu Bersama Martabak Arjuna Jaya</div>
+  <div class="hero-desc">Mulai perjalanan menjadi pengusaha dengan <strong>paket kemitraan yang siap dijalankan</strong>, produk yang sudah dikenal, dan dukungan dari tim <strong>Martabak Arjuna Jaya</strong>.</div>
+  <div class="hero-cta">Siap Buka • Siap Jualan • Siap Berkembang .</div>
+  <div class="hero-stats">10 + Cabang Aktif | Konsep Siap Jalan | Pendampingan Mitra</div>
+  <a href="https://api.whatsapp.com/send?phone=6285330333375&text=Halo%20Arjuna%20Jaya,%20saya%20tertarik%20gabung%20kemitraan." target="_blank" class="btn-primary">Gabung Kemitraan Sekarang</a>
+</div>
+
+<div class="wrap">
+  <!-- MENGAPA MEMILIH KAMI -->
+  <div class="section-title" id="tentang">
+    <h2>Mengapa Memilih Kami?</h2>
+    <p>Kualitas premium yang membedakan kami dari yang lain.</p>
+  </div>
+  <div class="features">
+    <div class="feature-card"><h3>Customer Service</h3><p>Siap membantu kamu kapan saja dengan layanan pelanggan yang responsif.</p></div>
+    <div class="feature-card"><h3>Kualitas dan Resep</h3><p>Menggunakan bahan berkualitas tinggi dan resep terbaik.</p></div>
+    <div class="feature-card"><h3>Crew Berpengalaman</h3><p>Tim kami terlatih dan siap memberikan layanan terbaik.</p></div>
+  </div>
+
+  <!-- SEJARAH / TENTANG KAMI -->
+  <div class="history-section">
+    <div class="history-text">
+      <h2>Martabak Arjuna Jaya</h2>
+      <p>Berdiri sejak tahun 2018, berawal dari kecintaan masyarakat terhadap kuliner martabak. Kami menghadirkan produk dengan konsep yang lebih berkelas namun tetap terjangkau bagi semua kalangan.</p>
+      <p>Nama Arjuna kami pilih karena menggambarkan tokoh wayang yang bijaksana, fokus, dan teguh pada prinsip menjadi simbol arah dan nilai perusahaan kami. Sejalan dengan semangat tersebut, <b>Martabak Arjuna Jaya</b> berkomitmen menjadi pelaku usaha kuliner yang unggul, berkarakter, dan terus berkembang.</p>
+    </div>
+  </div>
+
+  <!-- PROMO BANNER (BISNIS) -->
+  <div class="promo">
+    <h2>MULAILAH BISNISMU SENDIRI BERSAMA KAMI</h2>
+    <a href="https://api.whatsapp.com/send?phone=6285330333375&text=Halo%20Arjuna%20Jaya,%20saya%20tertarik%20untuk%20gabung%20kemitraan." target="_blank" class="btn-primary">Gabung Dengan Kami Sekarang</a>
+    <div style="margin-top: 20px;">
+      <a href="https://api.whatsapp.com/send?phone=6285330333375&text=Halo%20Arjuna%20Jaya,%20saya%20mau%20pesan." target="_blank" class="btn-primary" style="background: var(--white); color: var(--primary-navy); border: 2px solid var(--primary-navy);">Pesan Sekarang</a>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION KONTAK (FORM) -->
+<div class="contact-form-section" id="kontak">
+  <div class="wrap contact-container">
+    <div class="contact-text">
+      <h2>Tetap Terhubung</h2>
+      <p>Ingin bertanya secara khusus kepada kami? Sampaikan ke mailbox disamping ini ya!</p>
+      <strong>WhatsApp (Customer Service 24 jam)</strong>
+      <a href="https://api.whatsapp.com/send?phone=6285330333375">0853-3033-3375</a>
+      <strong>Email</strong>
+      <a href="mailto:martabakarjunajaya@gmail.com">martabakarjunajaya@gmail.com</a>
+    </div>
+    <div class="contact-form">
+      <form action="#kontak" method="POST" onsubmit="kirimPesan(event)">
+        <div class="form-group"><label>Nama depan Anda</label><input type="text" id="nama" placeholder="Masukkan nama depan Anda" required></div>
+        <div class="form-group"><label>Ingin buka di daerah mana</label><input type="text" id="lokasi_input" placeholder="Masukkan Lokasi/Tempat" required></div>
+        <div class="form-group"><label>Pesan Anda*</label><textarea id="pesan" placeholder="Tuliskan pesan Anda" required></textarea></div>
+        <button type="submit" class="btn-submit">Kirim Pesan</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION LOKASI (PETA) -->
+<div class="location-section" id="lokasi">
+  <div class="wrap">
+    <h2>Lokasi Kami</h2>
+    <div class="map-wrapper">
+      <div class="map-frame"><iframe title="Peta Martabak Arjuna Jaya" src="https://www.google.com/maps?q=Martabak+Arjuna+Jaya+Trenggalek&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <a href="https://maps.app.goo.gl/UydS7vnkF6f1sxDF7" target="_blank" class="btn-maps">📍 Buka di Google Maps</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER NAVY -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><h4>Martabak Arjuna Jaya</h4><p>Hadir memberikan pengalaman kuliner martabak premium untuk keluarga Indonesia. Dibuat dengan adonan rahasia, mentega asli, dan topping melimpah. Lezatnya Legenda, Nikmatnya Tiada Tara!</p></div>
+      <div><h4>Menu</h4><a href="#beranda">Beranda</a><a href="#tentang">Tentang Kami</a><a href="#kontak">Kontak</a></div>
+      <div><h4>Pesan Kami Via</h4><a href="#">GoFood</a><a href="#">GrabFood</a><a href="#">ShopeeFood</a><a href="https://api.whatsapp.com/send?phone=6285330333375" target="_blank">WhatsApp</a></div>
+    </div>
+    <div class="footer-bottom">&copy; 2024 Martabak Arjuna Jaya. Hak Cipta Dilindungi Undang-Undang.</div>
+  </div>
+</footer>
+
+<!-- FLOATING WA BUTTON -->
+<a href="https://api.whatsapp.com/send?phone=6285330333375&text=Halo%20Arjuna%20Jaya,%20saya%20mau%20pesan." target="_blank" class="wa-float" aria-label="Pesan via WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 22c-5.514 0-10-4.486-10-10s4.486-10 10-10 10 4.486 10 10-4.486 10-10 10z"/></svg>
+</a>
+
+<!-- === MODAL ZOOM LOGO === -->
+<div id="logoModal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <button class="close-modal" onclick="closeModal(event)">&times;</button>
+        <img src="ar.png" alt="Logo Arjuna Jaya HD">
+        <p style="margin-top: 15px; color: var(--text-dark); font-weight: 700; font-size: 18px;">Cek Sisa Background Putih</p>
+    </div>
+</div>
+
+<script>
+// FUNGSI UNTUK FORM KONTAK (Mengarahkan ke WA)
+function kirimPesan(event) {
+    event.preventDefault();
+    var nama = document.getElementById("nama").value;
+    var lokasi = document.getElementById("lokasi_input").value;
+    var pesan = document.getElementById("pesan").value;
+    var teksWA = `Halo Martabak Arjuna Jaya,\n\nSaya *${nama}* ingin mengirim pesan:\n\n*Lokasi/Tempat:* ${lokasi}\n*Pesan:* "${pesan}"`;
+    var linkWA = "https://api.whatsapp.com/send?phone=6285330333375&text=" + encodeURIComponent(teksWA);
+    window.open(linkWA, "_blank");
+    document.getElementById("nama").value = "";
+    document.getElementById("lokasi_input").value = "";
+    document.getElementById("pesan").value = "";
+    alert("Pesan Anda akan diteruskan ke WhatsApp Customer Service kami.");
+}
+
+// FUNGSI ZOOM LOGO
+function openModal() {
+    document.getElementById("logoModal").classList.add("show");
+}
+function closeModal(event) {
+    if (event.target.id === "logoModal" || event.target.classList.contains("close-modal")) {
+        document.getElementById("logoModal").classList.remove("show");
+    }
+}
+</script>
+
+</body>
+</html>
